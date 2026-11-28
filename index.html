@@ -197,6 +197,10 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+  window.onerror = function(msg, url, line) {
+  alert("ОШИБКА: " + msg + "\nСтрока: " + line);
+  return false;
+};
 const db = getFirestore(app);
 // Используем фиксированный ID документа, так как заказ всегда один
 const orderRef = doc(db, "orders", "current_order"); 

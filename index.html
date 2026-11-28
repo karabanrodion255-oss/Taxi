@@ -18,7 +18,6 @@
     align-items: center;
     transition: background 0.5s;
   }
-  /* Классы для смены фона при статусе "На месте" */
   body.status-waiting { background: linear-gradient(160deg, #422006 0%, #1e293b 50%, #0f172a 100%); }
   body.status-arrived { background: linear-gradient(160deg, #064e3b 0%, #065f46 50%, #022c22 100%); }
 
@@ -59,7 +58,6 @@
   .btn-group { display: flex; gap: 8px; }
   .btn-group button { flex: 1; padding: 14px 8px; font-size: 15px; }
 
-  /* Модальное окно (всплывающее уведомление) */
   #modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
   .modal-content { background: #1e293b; padding: 30px 20px; border-radius: 20px; text-align: center; width: 100%; max-width: 340px; box-shadow: 0 0 30px rgba(56,189,248,0.3); }
   .modal-content h2 { font-size: 26px; margin-bottom: 16px; color: #fff; }
@@ -79,7 +77,6 @@
 
   <!-- ЭКРАН ПАССАЖИРА -->
   <div id="screen-passenger" class="card hidden">
-    <!-- Форма создания заказа -->
     <div id="pass-form">
       <h2 class="text-center" style="margin-bottom:16px;">Сделать заказ</h2>
       <input id="pass-place" placeholder="Откуда забрать? (напр. У соседки)">
@@ -87,7 +84,6 @@
       <button class="btn-warning" onclick="createOrder()">Вызвать такси</button>
     </div>
 
-    <!-- Ожидание водителя -->
     <div id="pass-waiting" class="hidden text-center">
       <h2 style="color:#fbbf24; margin-bottom:16px;">Ищем водителя...</h2>
       <div class="order-details">
@@ -97,7 +93,6 @@
       <button class="btn-danger" onclick="cancelOrder()">Отменить заказ</button>
     </div>
 
-    <!-- Водитель принял заказ -->
     <div id="pass-active" class="hidden text-center">
       <div class="order-details">
         <p id="pass-view-place-2"></p>
@@ -108,7 +103,6 @@
         <div class="big-timer" id="driver-eta-text">-- мин</div>
       </div>
       
-      <!-- Кнопки, когда водитель на месте -->
       <div id="pass-arrived-actions" class="hidden mt-2">
         <h2 style="color:#10b981; margin-bottom:16px;">Водитель на месте!</h2>
         <p style="margin-bottom:12px;">Выхожу через:</p>
@@ -120,7 +114,6 @@
         <div class="divider"></div>
         <button class="btn-success" onclick="passengerComing('Уже выхожу!')">🚶 Выхожу</button>
       </div>
-      <!-- Статус "Выхожу" -->
       <div id="pass-coming-box" class="hidden mt-2">
         <h2 style="color:#10b981;">Вы выходите</h2>
         <p id="pass-coming-text" style="font-size:18px; margin-top:8px;"></p>
@@ -130,13 +123,11 @@
 
   <!-- ЭКРАН ВОДИТЕЛЯ -->
   <div id="screen-driver" class="card hidden">
-    <!-- Нет заказов -->
     <div id="driver-empty" class="text-center">
       <h2 style="color:#64748b; margin-bottom:16px;">Ожидание заказов...</h2>
       <p style="font-size:14px;">Как только пассажир сделает заказ, он появится здесь.</p>
     </div>
 
-    <!-- Есть новый заказ -->
     <div id="driver-new-order" class="hidden text-center">
       <h2 style="color:#fbbf24; margin-bottom:16px;">Новый заказ!</h2>
       <div class="order-details">
@@ -146,14 +137,12 @@
       <button class="btn-primary" onclick="acceptOrder()">Принять заказ</button>
     </div>
 
-    <!-- Ввод времени -->
     <div id="driver-eta-form" class="hidden text-center">
       <h2 style="margin-bottom:16px;">Через сколько будете?</h2>
       <input id="driver-eta-input" placeholder="Напр. 7 минут" style="text-align:center; font-size:20px;">
       <button class="btn-primary" onclick="submitEta()">Отправить</button>
     </div>
 
-    <!-- Водитель едет -->
     <div id="driver-active" class="hidden text-center">
       <div class="order-details">
         <p id="driver-view-place-2"></p>
@@ -162,7 +151,6 @@
       <button class="btn-success" onclick="driverArrived()">📍 Я на месте</button>
     </div>
 
-    <!-- Водитель ожидает пассажира -->
     <div id="driver-waiting-pass" class="hidden text-center">
       <h2 style="color:#10b981; margin-bottom:16px;">Ожидание пассажира</h2>
       <div class="order-details">
@@ -173,7 +161,6 @@
   </div>
 </div>
 
-<!-- Всплывающее окно для уведомлений -->
 <div id="modal" class="hidden">
   <div class="modal-content">
     <h2 id="modal-title"></h2>
@@ -186,29 +173,29 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-// 🔴 ВСТАВЬТЕ СВОЙ КОНФИГ FIREBASE
-const firebaseConfig = {
-  apiKey: "AIzaSyAM6NrfCRYhjPvis_NHwu84...",
+// 🔴 ВСТАВЬТЕ СВОЙ КОНФИГ FIREBASE (замените значения на свои!)
+ const firebaseConfig = {
+  : "AIzaSyAM6NrfCRYhjPvis_NHwu84...",
   authDomain: "taki-75971.firebaseapp.com",
   projectId: "taki-75971",
-  storageBucket: "taki-75971.firebasestorage.app",
+  storageBucket: "apiKeytaki-75971.firebasestorage.app",
   messagingSenderId: "910888746299",
   appId: "1:910888746299:web:244742bb04..."
 };
 
 const app = initializeApp(firebaseConfig);
-  window.onerror = function(msg, url, line) {
+const db = getFirestore(app);
+const orderRef = doc(db, "orders", "current_order"); 
+
+// ВЫВОД ОШИБОК НА ЭКРАН (для отладки)
+window.onerror = function(msg, url, line) {
   alert("ОШИБКА: " + msg + "\nСтрока: " + line);
   return false;
 };
-const db = getFirestore(app);
-// Используем фиксированный ID документа, так как заказ всегда один
-const orderRef = doc(db, "orders", "current_order"); 
 
 let currentRole = null;
 let unsubOrder = null;
 
-// Утилита для уведомлений
 window.showModal = (title, text) => {
   document.getElementById('modal-title').textContent = title;
   document.getElementById('modal-text').textContent = text;
@@ -217,7 +204,6 @@ window.showModal = (title, text) => {
 }
 window.closeModal = () => document.getElementById('modal').classList.add('hidden');
 
-// Смена ролей
 window.chooseRole = (role) => {
   currentRole = role;
   document.getElementById('screen-role').classList.add('hidden');
@@ -233,17 +219,16 @@ window.chooseRole = (role) => {
 
 // ================= ПАССАЖИР =================
 
-async function createOrder() {
+window.createOrder = async () => {
   const place = document.getElementById('pass-place').value.trim();
   const time = document.getElementById('pass-time').value;
   if (!place) { alert("Напишите, откуда вас забрать!"); return; }
   
-  // Проверяем, нет ли уже активного заказа
   const snap = await getDoc(orderRef);
   if (snap.exists()) { alert("Уже есть активный заказ!"); return; }
 
   await setDoc(orderRef, {
-    status: 'new', // new -> accepted -> arrived -> coming -> finished
+    status: 'new', 
     place: place,
     time: time,
     eta: null,
@@ -260,7 +245,7 @@ async function createOrder() {
 window.cancelOrder = async () => {
   if (confirm("Точно отменить заказ?")) {
     await deleteDoc(orderRef);
-    location.reload(); // Перезагружаем страницу
+    location.reload();
   }
 }
 
@@ -272,7 +257,6 @@ function listenPassenger() {
   if (unsubOrder) unsubOrder();
   unsubOrder = onSnapshot(orderRef, (snap) => {
     if (!snap.exists()) {
-      // Заказа нет — показываем форму
       document.getElementById('pass-form').classList.remove('hidden');
       document.getElementById('pass-waiting').classList.add('hidden');
       document.getElementById('pass-active').classList.add('hidden');
@@ -282,9 +266,7 @@ function listenPassenger() {
     
     const data = snap.data();
     const place = data.place;
-    const time = data.time;
     
-    // Скрываем форму
     document.getElementById('pass-form').classList.add('hidden');
 
     if (data.status === 'new') {
@@ -295,13 +277,11 @@ function listenPassenger() {
       document.getElementById('pass-active').classList.remove('hidden');
       document.getElementById('pass-view-place-2').textContent = "Забрать: " + place;
 
-      // Показываем ЕТА
       if (data.eta) {
         document.getElementById('driver-eta-box').classList.remove('hidden');
         document.getElementById('driver-eta-text').textContent = data.eta;
       }
 
-      // Водитель на месте
       if (data.status === 'arrived') {
         document.body.className = 'status-arrived';
         document.getElementById('pass-arrived-actions').classList.remove('hidden');
@@ -368,7 +348,7 @@ function listenDriver() {
 
 window.acceptOrder = async () => {
   await updateDoc(orderRef, { status: 'accepted' });
-  window.modalShown = false; // Сбрасываем модалку для след. шага
+  window.modalShown = false;
 }
 
 window.submitEta = async () => {
@@ -383,7 +363,7 @@ window.driverArrived = async () => {
 
 window.finishTrip = async () => {
   await deleteDoc(orderRef);
-  location.reload(); // После завершения возвращаемся на главную
+  location.reload();
 }
 </script>
 </body>
